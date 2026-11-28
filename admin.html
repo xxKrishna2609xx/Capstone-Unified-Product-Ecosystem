@@ -18,10 +18,12 @@
         <span>Unified Ecosystem</span>
       </a>
 
-      <ul class="nav-links">
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">☰</button>
+
+      <ul class="nav-links" id="nav-links">
         <li><a href="index.html" class="nav-link">🏠 Portal</a></li>
         <li><a href="catalog.html" class="nav-link">🛍️ Catalog</a></li>
-        <li><a href="dashboard.html" class="nav-link">👤 Dashboard <span class="badge badge-primary" style="margin-left: 4px;">2</span></a></li>
+        <li><a href="dashboard.html" class="nav-link">👤 Dashboard <span id="nav-wishlist-count" class="badge badge-primary" style="display: none; margin-left: 4px;">0</span></a></li>
         <li><a href="admin.html" class="nav-link active">⚙️ Admin Console</a></li>
       </ul>
 
@@ -30,6 +32,7 @@
           <span class="role-indicator-dot" style="background-color: var(--danger); box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);"></span>
           <span>Role: System Administrator</span>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
       </div>
     </div>
   </header>
@@ -42,10 +45,11 @@
         <div>
           <span class="badge badge-danger">Admin Console</span>
           <h1 style="margin-top: 0.35rem;">Inventory &amp; Operations Hub</h1>
-          <p>Oversee catalog items, configure pricing, track stock levels, and monitor ecosystem performance.</p>
+          <p>Create, update, or remove products and observe instant cross-module propagation across the ecosystem.</p>
         </div>
         <div class="flex gap-2">
-          <a href="#add-product-section" class="btn btn-primary">+ Add New Product</a>
+          <button class="btn btn-outline" onclick="exportDataJson()">📥 Export JSON</button>
+          <button class="btn btn-primary" onclick="openAddProductModal()">+ Add New Product</button>
         </div>
       </div>
 
@@ -54,42 +58,42 @@
         <div class="metric-card">
           <div class="metric-icon green">💵</div>
           <div>
-            <div class="metric-value">₹1,18,990</div>
+            <div class="metric-value" id="kpi-revenue">₹29,998</div>
             <div class="metric-label">Simulated Gross Revenue</div>
           </div>
         </div>
         <div class="metric-card">
           <div class="metric-icon blue">📦</div>
           <div>
-            <div class="metric-value">6</div>
+            <div class="metric-value" id="kpi-products">6</div>
             <div class="metric-label">Active Catalog Items</div>
           </div>
         </div>
         <div class="metric-card">
           <div class="metric-icon purple">📊</div>
           <div>
-            <div class="metric-value">69 Units</div>
+            <div class="metric-value" id="kpi-inventory">69 Units</div>
             <div class="metric-label">Total Units In Stock</div>
           </div>
         </div>
         <div class="metric-card">
           <div class="metric-icon amber">⚠️</div>
           <div>
-            <div class="metric-value">2 Items</div>
+            <div class="metric-value" id="kpi-lowstock">2 Items</div>
             <div class="metric-label">Low Stock Alerts (≤5)</div>
           </div>
         </div>
       </div>
 
-      <!-- Inventory Management Table -->
+      <!-- Inventory Management Section -->
       <div class="card" style="margin-bottom: 2.5rem;">
         <div class="flex items-center justify-between" style="margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
           <div>
             <h3 style="margin-bottom: 0.25rem;">Live Catalog Inventory</h3>
-            <p style="font-size: 0.875rem; margin-bottom: 0;">Comprehensive inventory registry with stock status and action tools.</p>
+            <p style="font-size: 0.875rem; margin-bottom: 0;">Direct access to product records stored in the browser state layer.</p>
           </div>
           <div style="min-width: 250px;">
-            <input type="text" class="form-control" placeholder="Search inventory records...">
+            <input type="text" id="admin-search-input" class="form-control" placeholder="Filter inventory by name or category...">
           </div>
         </div>
 
@@ -106,230 +110,332 @@
                 <th style="text-align: right;">Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <!-- Row 1 -->
-              <tr>
-                <td>
-                  <div class="flex items-center gap-2">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=80" alt="Aura Headphones" class="admin-table-thumb">
-                    <div>
-                      <strong style="color: var(--text-primary); font-size: 0.95rem;">Aura Wireless Noise-Cancelling Headphones</strong>
-                      <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">prod-101</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge-info">Audio</span></td>
-                <td><strong style="color: var(--primary);">₹19,999</strong></td>
-                <td><span class="badge badge-success">18 in stock</span></td>
-                <td><span style="color: var(--warning); font-size: 0.85rem;">★ 4.8</span></td>
-                <td><span class="badge badge-secondary">Featured</span></td>
-                <td style="text-align: right;">
-                  <div class="flex items-center gap-1" style="justify-content: flex-end;">
-                    <a href="product-detail.html" class="btn btn-sm btn-outline" title="Inspect page">👁️ View</a>
-                    <button class="btn btn-sm btn-outline" type="button">✏️ Edit</button>
-                    <button class="btn btn-sm btn-danger" type="button">🗑️</button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 2 -->
-              <tr>
-                <td>
-                  <div class="flex items-center gap-2">
-                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&auto=format&fit=crop&q=80" alt="Chronos Smartwatch" class="admin-table-thumb">
-                    <div>
-                      <strong style="color: var(--text-primary); font-size: 0.95rem;">Chronos Smartwatch Series 6</strong>
-                      <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">prod-102</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge-info">Wearables</span></td>
-                <td><strong style="color: var(--primary);">₹24,999</strong></td>
-                <td><span class="badge badge-success">12 in stock</span></td>
-                <td><span style="color: var(--warning); font-size: 0.85rem;">★ 4.9</span></td>
-                <td><span class="badge badge-secondary">Featured</span></td>
-                <td style="text-align: right;">
-                  <div class="flex items-center gap-1" style="justify-content: flex-end;">
-                    <a href="product-detail.html" class="btn btn-sm btn-outline" title="Inspect page">👁️ View</a>
-                    <button class="btn btn-sm btn-outline" type="button">✏️ Edit</button>
-                    <button class="btn btn-sm btn-danger" type="button">🗑️</button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 3 -->
-              <tr>
-                <td>
-                  <div class="flex items-center gap-2">
-                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=700&auto=format&fit=crop&q=80" alt="Apex Keyboard" class="admin-table-thumb">
-                    <div>
-                      <strong style="color: var(--text-primary); font-size: 0.95rem;">Apex Mechanical Gaming Keyboard</strong>
-                      <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">prod-103</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge-info">Electronics</span></td>
-                <td><strong style="color: var(--primary);">₹9,999</strong></td>
-                <td><span class="badge badge-success">24 in stock</span></td>
-                <td><span style="color: var(--warning); font-size: 0.85rem;">★ 4.7</span></td>
-                <td><span class="badge badge-secondary">Featured</span></td>
-                <td style="text-align: right;">
-                  <div class="flex items-center gap-1" style="justify-content: flex-end;">
-                    <a href="product-detail.html" class="btn btn-sm btn-outline" title="Inspect page">👁️ View</a>
-                    <button class="btn btn-sm btn-outline" type="button">✏️ Edit</button>
-                    <button class="btn btn-sm btn-danger" type="button">🗑️</button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 4 -->
-              <tr>
-                <td>
-                  <div class="flex items-center gap-2">
-                    <img src="https://images.unsplash.com/photo-1534073828943-f801091bb18c?w=700&auto=format&fit=crop&q=80" alt="Lumina Lamp" class="admin-table-thumb">
-                    <div>
-                      <strong style="color: var(--text-primary); font-size: 0.95rem;">Lumina Ergonomic Desk Lamp</strong>
-                      <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">prod-104</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge-info">Accessories</span></td>
-                <td><strong style="color: var(--primary);">₹5,999</strong></td>
-                <td><span class="badge badge-warning">Low: 5 left</span></td>
-                <td><span style="color: var(--warning); font-size: 0.85rem;">★ 4.6</span></td>
-                <td><span style="color: var(--text-muted); font-size: 0.8rem;">Standard</span></td>
-                <td style="text-align: right;">
-                  <div class="flex items-center gap-1" style="justify-content: flex-end;">
-                    <a href="product-detail.html" class="btn btn-sm btn-outline" title="Inspect page">👁️ View</a>
-                    <button class="btn btn-sm btn-outline" type="button">✏️ Edit</button>
-                    <button class="btn btn-sm btn-danger" type="button">🗑️</button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 5 -->
-              <tr>
-                <td>
-                  <div class="flex items-center gap-2">
-                    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=700&auto=format&fit=crop&q=80" alt="Veloce Monitor" class="admin-table-thumb">
-                    <div>
-                      <strong style="color: var(--text-primary); font-size: 0.95rem;">Veloce 4K Ultra-Wide Monitor 34"</strong>
-                      <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">prod-105</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge-info">Electronics</span></td>
-                <td><strong style="color: var(--primary);">₹49,999</strong></td>
-                <td><span class="badge badge-warning">Low: 8 left</span></td>
-                <td><span style="color: var(--warning); font-size: 0.85rem;">★ 4.9</span></td>
-                <td><span class="badge badge-secondary">Featured</span></td>
-                <td style="text-align: right;">
-                  <div class="flex items-center gap-1" style="justify-content: flex-end;">
-                    <a href="product-detail.html" class="btn btn-sm btn-outline" title="Inspect page">👁️ View</a>
-                    <button class="btn btn-sm btn-outline" type="button">✏️ Edit</button>
-                    <button class="btn btn-sm btn-danger" type="button">🗑️</button>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 6 -->
-              <tr>
-                <td>
-                  <div class="flex items-center gap-2">
-                    <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=700&auto=format&fit=crop&q=80" alt="Pulse Pro Earbuds" class="admin-table-thumb">
-                    <div>
-                      <strong style="color: var(--text-primary); font-size: 0.95rem;">Pulse Pro Wireless Earbuds</strong>
-                      <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">prod-107</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge-info">Audio</span></td>
-                <td><strong style="color: var(--primary);">₹8,999</strong></td>
-                <td><span class="badge badge-danger">Critical: 2 left</span></td>
-                <td><span style="color: var(--warning); font-size: 0.85rem;">★ 4.4</span></td>
-                <td><span style="color: var(--text-muted); font-size: 0.8rem;">Standard</span></td>
-                <td style="text-align: right;">
-                  <div class="flex items-center gap-1" style="justify-content: flex-end;">
-                    <a href="product-detail.html" class="btn btn-sm btn-outline" title="Inspect page">👁️ View</a>
-                    <button class="btn btn-sm btn-outline" type="button">✏️ Edit</button>
-                    <button class="btn btn-sm btn-danger" type="button">🗑️</button>
-                  </div>
-                </td>
-              </tr>
+            <tbody id="admin-table-body">
+              <!-- Rendered via JS -->
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Add Product Form Card -->
-      <div class="card" id="add-product-section" style="margin-bottom: 2.5rem;">
-        <h3 style="margin-bottom: 0.25rem;">+ Add New Catalog Product</h3>
-        <p style="font-size: 0.875rem; margin-bottom: 1.5rem;">Clean form layout designed with responsive grid components.</p>
-        
-        <form action="#" method="get">
-          <div class="grid grid-cols-2">
-            <div class="form-group">
-              <label class="form-label">Product Name</label>
-              <input type="text" class="form-control" placeholder="e.g. Apex Hyper Wireless Mouse">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Category</label>
-              <select class="form-select">
-                <option>Electronics</option>
-                <option>Audio</option>
-                <option>Wearables</option>
-                <option>Accessories</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2">
-            <div class="form-group">
-              <label class="form-label">Price (₹)</label>
-              <input type="number" class="form-control" placeholder="7999">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Stock Quantity</label>
-              <input type="number" class="form-control" placeholder="25">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Detailed Description</label>
-            <textarea class="form-control" rows="3" placeholder="Enter key device specs and feature highlights..."></textarea>
-          </div>
-
-          <div class="flex justify-between items-center" style="margin-top: 1rem;">
-            <label class="flex items-center gap-1" style="font-size: 0.9rem; cursor: pointer;">
-              <input type="checkbox" checked> Feature on Portal Homepage
-            </label>
-            <button type="button" class="btn btn-primary">Create &amp; Publish Product</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- System Diagnostic Overview -->
+      <!-- System Utilities & Diagnostics -->
       <div class="card" style="background-color: var(--bg-surface); border-left: 4px solid var(--primary);">
         <div class="flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
           <div>
-            <h3 style="margin-bottom: 0.25rem;">Ecosystem Architecture Status</h3>
+            <h3 style="margin-bottom: 0.25rem;">System Reset &amp; Diagnostics</h3>
             <p style="margin-bottom: 0; font-size: 0.9rem;">
-              All 5 static pages (Portal, Catalog, Product Detail, Dashboard, and Admin Console) share identical design tokens and CSS variables.
+              Need to test the ecosystem from scratch? Reset all products, simulated orders, and wishlist state to factory defaults.
             </p>
           </div>
-          <span class="badge badge-success">5 Pages Verified</span>
+          <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);" onclick="handleResetStore()">
+            ↺ Factory Reset Store
+          </button>
         </div>
       </div>
     </div>
   </main>
 
+  <!-- Add Product Modal -->
+  <div class="modal-backdrop" id="add-product-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add New Catalog Product</h3>
+        <button class="btn btn-icon btn-outline" onclick="closeModal('add-product-modal')">✕</button>
+      </div>
+      <form id="add-product-form" onsubmit="handleAddProductSubmit(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="add-name">Product Name *</label>
+            <input type="text" id="add-name" class="form-control" placeholder="e.g. Apex Hyper Wireless Mouse" required>
+          </div>
+
+          <div class="grid grid-cols-2">
+            <div class="form-group">
+              <label class="form-label" for="add-category">Category *</label>
+              <select id="add-category" class="form-select" required>
+                <option value="Electronics">Electronics</option>
+                <option value="Audio">Audio</option>
+                <option value="Wearables">Wearables</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="add-price">Price (₹) *</label>
+              <input type="number" id="add-price" class="form-control" step="1" min="100" placeholder="7999" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2">
+            <div class="form-group">
+              <label class="form-label" for="add-stock">Stock Quantity *</label>
+              <input type="number" id="add-stock" class="form-control" min="0" placeholder="15" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="add-rating">Initial Rating</label>
+              <input type="number" id="add-rating" class="form-control" step="0.1" min="1" max="5" value="4.8">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="add-image">Image URL</label>
+            <input type="url" id="add-image" class="form-control" placeholder="https://images.unsplash.com/..." value="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=700&auto=format&fit=crop&q=80">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="add-desc">Detailed Description *</label>
+            <textarea id="add-desc" class="form-control" rows="3" placeholder="Enter key features and selling points..." required></textarea>
+          </div>
+
+          <div class="form-group" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+            <input type="checkbox" id="add-featured">
+            <label for="add-featured" style="font-size: 0.9rem; cursor: pointer;">Feature this item on Portal homepage</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('add-product-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create &amp; Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div class="modal-backdrop" id="edit-product-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Product Details</h3>
+        <button class="btn btn-icon btn-outline" onclick="closeModal('edit-product-modal')">✕</button>
+      </div>
+      <form id="edit-product-form" onsubmit="handleEditProductSubmit(event)">
+        <input type="hidden" id="edit-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="edit-prod-name">Product Name *</label>
+            <input type="text" id="edit-prod-name" class="form-control" required>
+          </div>
+
+          <div class="grid grid-cols-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-prod-category">Category *</label>
+              <select id="edit-prod-category" class="form-select" required>
+                <option value="Electronics">Electronics</option>
+                <option value="Audio">Audio</option>
+                <option value="Wearables">Wearables</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-prod-price">Price (₹) *</label>
+              <input type="number" id="edit-prod-price" class="form-control" step="1" min="100" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-prod-stock">Stock Quantity *</label>
+              <input type="number" id="edit-prod-stock" class="form-control" min="0" required>
+            </div>
+            <div class="form-group" style="display: flex; align-items: center; margin-top: 1.5rem;">
+              <input type="checkbox" id="edit-prod-featured" style="margin-right: 0.5rem;">
+              <label for="edit-prod-featured" style="font-size: 0.9rem; cursor: pointer;">Featured Product</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="edit-prod-desc">Description *</label>
+            <textarea id="edit-prod-desc" class="form-control" rows="3" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('edit-product-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container">
       <p><strong>Unified Product Experience Ecosystem</strong> &bull; Administrative Console</p>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">Designed purely with semantic HTML5 and responsive CSS.</p>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">CRUD management engine backed by the unified reactive data layer.</p>
     </div>
   </footer>
 
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/ui-components.js"></script>
+  <script>
+    let searchFilter = '';
+
+    function renderAdminView() {
+      // 1. KPI Cards
+      const metrics = Store.getMetrics();
+      document.getElementById('kpi-revenue').textContent = '₹' + Math.round(metrics.totalRevenue).toLocaleString('en-IN');
+      document.getElementById('kpi-products').textContent = metrics.totalProducts;
+      document.getElementById('kpi-inventory').textContent = `${metrics.totalInventory} Units`;
+      document.getElementById('kpi-lowstock').textContent = `${metrics.lowStockCount} Items`;
+
+      // 2. Table Data
+      const products = Store.getProducts();
+      const filtered = products.filter(p => {
+        if (!searchFilter) return true;
+        const q = searchFilter.toLowerCase();
+        return p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById('admin-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
+              No products found matching "${searchFilter}".
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(prod => {
+        let stockBadge = '<span class="badge badge-success">' + prod.stock + ' in stock</span>';
+        if (prod.stock <= 0) {
+          stockBadge = '<span class="badge badge-danger">Out of stock (0)</span>';
+        } else if (prod.stock <= 5) {
+          stockBadge = '<span class="badge badge-warning">Low: ' + prod.stock + ' left</span>';
+        }
+
+        return `
+          <tr>
+            <td>
+              <div class="flex items-center gap-2">
+                <img src="${prod.image}" alt="${prod.name}" class="admin-table-thumb">
+                <div>
+                  <strong style="color: var(--text-primary); font-size: 0.95rem;">${prod.name}</strong>
+                  <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">${prod.id}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge badge-info">${prod.category}</span></td>
+            <td><strong style="color: var(--primary);">₹${Number(prod.price).toLocaleString('en-IN')}</strong></td>
+            <td>${stockBadge}</td>
+            <td><span style="color: var(--warning); font-size: 0.85rem;">★ ${prod.rating.toFixed(1)}</span></td>
+            <td>
+              ${prod.featured ? '<span class="badge badge-secondary">Featured</span>' : '<span style="color: var(--text-muted); font-size: 0.8rem;">Standard</span>'}
+            </td>
+            <td style="text-align: right;">
+              <div class="flex items-center justify-between gap-1" style="justify-content: flex-end;">
+                <a href="product-detail.html?id=${prod.id}" class="btn btn-sm btn-outline" title="Inspect page">👁️ View</a>
+                <button class="btn btn-sm btn-outline" title="Edit Product" onclick="openEditModal('${prod.id}')">✏️ Edit</button>
+                <button class="btn btn-sm btn-danger" title="Delete Product" onclick="handleDeleteProduct('${prod.id}', '${prod.name.replace(/'/g, "\\'")}')">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Modal Triggers
+    function openAddProductModal() {
+      document.getElementById('add-product-form').reset();
+      openModal('add-product-modal');
+    }
+
+    function handleAddProductSubmit(e) {
+      e.preventDefault();
+      const productData = {
+        name: document.getElementById('add-name').value.trim(),
+        category: document.getElementById('add-category').value,
+        price: parseFloat(document.getElementById('add-price').value),
+        stock: parseInt(document.getElementById('add-stock').value, 10),
+        rating: parseFloat(document.getElementById('add-rating').value) || 4.8,
+        image: document.getElementById('add-image').value.trim() || 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=700&auto=format&fit=crop&q=80',
+        description: document.getElementById('add-desc').value.trim(),
+        featured: document.getElementById('add-featured').checked
+      };
+
+      const created = Store.addProduct(productData);
+      closeModal('add-product-modal');
+      showToast(`Product "${created.name}" published to catalog!`, 'success');
+      renderAdminView();
+    }
+
+    function openEditModal(id) {
+      const p = Store.getProductById(id);
+      if (!p) return;
+
+      document.getElementById('edit-id').value = p.id;
+      document.getElementById('edit-prod-name').value = p.name;
+      document.getElementById('edit-prod-category').value = p.category;
+      document.getElementById('edit-prod-price').value = p.price;
+      document.getElementById('edit-prod-stock').value = p.stock;
+      document.getElementById('edit-prod-featured').checked = !!p.featured;
+      document.getElementById('edit-prod-desc').value = p.description;
+
+      openModal('edit-product-modal');
+    }
+
+    function handleEditProductSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-id').value;
+      const updatedFields = {
+        name: document.getElementById('edit-prod-name').value.trim(),
+        category: document.getElementById('edit-prod-category').value,
+        price: parseFloat(document.getElementById('edit-prod-price').value),
+        stock: parseInt(document.getElementById('edit-prod-stock').value, 10),
+        featured: document.getElementById('edit-prod-featured').checked,
+        description: document.getElementById('edit-prod-desc').value.trim()
+      };
+
+      Store.updateProduct(id, updatedFields);
+      closeModal('edit-product-modal');
+      showToast('Product updated successfully and synchronized!', 'success');
+      renderAdminView();
+    }
+
+    function handleDeleteProduct(id, name) {
+      const confirmed = confirm(`Are you sure you want to permanently delete "${name}" from the ecosystem?`);
+      if (!confirmed) return;
+
+      Store.deleteProduct(id);
+      showToast(`"${name}" was deleted.`, 'danger');
+      renderAdminView();
+    }
+
+    function handleResetStore() {
+      const confirmed = confirm('Reset all products, orders, and wishlist data back to the original demo values?');
+      if (!confirmed) return;
+
+      Store.resetToDefaults();
+      showToast('Ecosystem reset to initial state!', 'info');
+      renderAdminView();
+    }
+
+    function exportDataJson() {
+      const data = {
+        products: Store.getProducts(),
+        orders: Store.getOrders(),
+        wishlist: Store.getWishlist(),
+        profile: Store.getProfile()
+      };
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `unified-ecosystem-backup-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Ecosystem state exported as JSON!', 'info');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAdminView();
+      Store.subscribe(() => renderAdminView());
+
+      document.getElementById('admin-search-input').addEventListener('input', (e) => {
+        searchFilter = e.target.value;
+        renderAdminView();
+      });
+    });
+  </script>
 </body>
 </html>

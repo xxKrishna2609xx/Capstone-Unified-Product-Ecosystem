@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aura Wireless Headphones | Unified Product Experience Ecosystem</title>
+  <title>Product Details | Unified Product Experience Ecosystem</title>
   <link rel="stylesheet" href="css/design-system.css">
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/pages.css">
@@ -18,10 +18,12 @@
         <span>Unified Ecosystem</span>
       </a>
 
-      <ul class="nav-links">
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">☰</button>
+
+      <ul class="nav-links" id="nav-links">
         <li><a href="index.html" class="nav-link">🏠 Portal</a></li>
         <li><a href="catalog.html" class="nav-link active">🛍️ Catalog</a></li>
-        <li><a href="dashboard.html" class="nav-link">👤 Dashboard <span class="badge badge-primary" style="margin-left: 4px;">2</span></a></li>
+        <li><a href="dashboard.html" class="nav-link">👤 Dashboard <span id="nav-wishlist-count" class="badge badge-primary" style="display: none; margin-left: 4px;">0</span></a></li>
         <li><a href="admin.html" class="nav-link">⚙️ Admin Console</a></li>
       </ul>
 
@@ -30,6 +32,7 @@
           <span class="role-indicator-dot"></span>
           <span>Role: Shopper (Product Inspector)</span>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
       </div>
     </div>
   </header>
@@ -41,129 +44,114 @@
       <nav style="margin-bottom: 2rem; font-size: 0.875rem; color: var(--text-muted);">
         <a href="index.html">Portal</a> &gt; 
         <a href="catalog.html">Catalog</a> &gt; 
-        <span style="color: var(--text-primary); font-weight: 500;">Aura Wireless Noise-Cancelling Headphones</span>
+        <span id="breadcrumb-product-name" style="color: var(--text-primary); font-weight: 500;">Loading...</span>
       </nav>
 
       <!-- Main Product View Area -->
-      <div class="product-detail-grid">
-        <!-- Left: Gallery & Visuals -->
-        <div class="detail-gallery">
-          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=80" alt="Aura Wireless Headphones" class="detail-main-img">
-          <div style="margin-top: 1rem; display: flex; gap: 0.75rem;">
-            <span class="badge badge-info">Audio</span>
-            <span class="badge badge-secondary">★ Flagship Device</span>
-            <span class="badge badge-success">18 in stock</span>
+      <div id="product-content">
+        <div class="product-detail-grid">
+          <!-- Left: Gallery & Visuals -->
+          <div class="detail-gallery">
+            <img id="detail-image" src="" alt="Product Image" class="detail-main-img">
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem;">
+              <span id="badge-category" class="badge badge-info">Category</span>
+              <span id="badge-featured" class="badge badge-secondary" style="display: none;">★ Featured Device</span>
+              <span id="badge-stock" class="badge badge-success">In Stock</span>
+            </div>
+          </div>
+
+          <!-- Right: Metadata, Specs & Purchasing -->
+          <div>
+            <div style="margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between;">
+              <span id="detail-rating" style="color: var(--warning); font-weight: 700; font-size: 1rem;">★ 4.8 / 5.0 (124 Customer Reviews)</span>
+              <span id="detail-sku" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">SKU: prod-101</span>
+            </div>
+
+            <h1 id="detail-title" style="margin-bottom: 0.75rem; font-size: 2.25rem;">Product Name</h1>
+            
+            <div style="margin-bottom: 1.5rem;">
+              <span id="detail-price" style="font-size: 2.25rem; font-weight: 800; color: var(--primary);">₹0</span>
+            </div>
+
+            <p id="detail-description" style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 2rem;">
+              Product description will load here...
+            </p>
+
+            <!-- Specifications Table -->
+            <div class="card" style="padding: 1.25rem 1.5rem; margin-bottom: 2rem;">
+              <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Technical Specifications</h3>
+              <table class="specs-table" id="specs-table">
+                <!-- Dynamically populated -->
+              </table>
+            </div>
+
+            <!-- Action Card (Quantity & Purchasing) -->
+            <div class="card" style="background-color: var(--bg-surface); padding: 1.5rem;">
+              <div class="flex items-center gap-3" style="margin-bottom: 1.25rem; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden;">
+                  <button id="btn-qty-minus" class="btn btn-outline" style="border: none; border-radius: 0; padding: 0.5rem 0.85rem; cursor: pointer;">-</button>
+                  <span id="qty-display" style="padding: 0.5rem 1rem; font-weight: 700; min-width: 45px; text-align: center;">1</span>
+                  <button id="btn-qty-plus" class="btn btn-outline" style="border: none; border-radius: 0; padding: 0.5rem 0.85rem; cursor: pointer;">+</button>
+                </div>
+
+                <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                  Subtotal: <strong id="total-price-calc" style="color: var(--primary); font-size: 1.15rem;">₹0</strong>
+                </div>
+              </div>
+
+              <div class="flex gap-2" style="flex-wrap: wrap;">
+                <button id="btn-buy-now" class="btn btn-primary btn-lg" style="flex: 2;">
+                  ⚡ Complete Instant Order
+                </button>
+                <button id="btn-wishlist-toggle" class="btn btn-outline btn-lg" style="flex: 1;">
+                  🤍 Wishlist
+                </button>
+              </div>
+
+              <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-muted); display: flex; justify-content: space-between;">
+                <span>🔒 In-Browser Simulated Product Flow</span>
+                <a id="admin-inspect-link" href="admin.html" style="font-weight: 600;">Inspect in Admin Console &rarr;</a>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Right: Metadata, Specs & Purchasing -->
-        <div>
-          <div style="margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between;">
-            <span style="color: var(--warning); font-weight: 700; font-size: 1rem;">★ 4.8 / 5.0 (124 Customer Reviews)</span>
-            <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">SKU: prod-101</span>
+        <!-- Customer Reviews Section (Indian personas) -->
+        <section style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+          <div class="flex items-center justify-between" style="margin-bottom: 1.5rem;">
+            <h2>Customer Feedback &amp; Verification</h2>
+            <span class="badge badge-success">100% Verified Purchases</span>
           </div>
 
-          <h1 style="margin-bottom: 0.75rem; font-size: 2.25rem;">Aura Wireless Noise-Cancelling Headphones</h1>
-          
-          <div style="margin-bottom: 1.5rem;">
-            <span style="font-size: 2.25rem; font-weight: 800; color: var(--primary);">₹19,999</span>
-          </div>
-
-          <p style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 2rem;">
-            Experience unparalleled acoustic immersion with 40-hour continuous battery life, hybrid active noise cancellation, and ultra-plush memory foam ear cushions engineered for extended listening sessions.
-          </p>
-
-          <!-- Specifications Table -->
-          <div class="card" style="padding: 1.25rem 1.5rem; margin-bottom: 2rem;">
-            <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Technical Specifications</h3>
-            <table class="specs-table">
-              <tbody>
-                <tr>
-                  <td>Battery Life</td>
-                  <td><strong>40 Hours (ANC Active) / 60 Hours (Standard)</strong></td>
-                </tr>
-                <tr>
-                  <td>Connectivity</td>
-                  <td><strong>Bluetooth 5.3 &amp; 3.5mm Gold-Plated Aux</strong></td>
-                </tr>
-                <tr>
-                  <td>Driver Size</td>
-                  <td><strong>40mm Custom Titanium Dome Drivers</strong></td>
-                </tr>
-                <tr>
-                  <td>Weight</td>
-                  <td><strong>250 grams</strong></td>
-                </tr>
-                <tr>
-                  <td>Active Noise Cancellation</td>
-                  <td><strong>Hybrid ANC with Transparency Mode</strong></td>
-                </tr>
-                <tr>
-                  <td>Warranty</td>
-                  <td><strong>2-Year Comprehensive Manufacturer Coverage</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Action Card (Quantity & Purchasing) -->
-          <div class="card" style="background-color: var(--bg-surface); padding: 1.5rem;">
-            <div class="flex items-center gap-3" style="margin-bottom: 1.25rem; flex-wrap: wrap;">
-              <div style="display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden;">
-                <span style="padding: 0.5rem 0.85rem; background-color: var(--bg-elevated); font-weight: bold; cursor: default;">-</span>
-                <span style="padding: 0.5rem 1rem; font-weight: 700; min-width: 45px; text-align: center;">1</span>
-                <span style="padding: 0.5rem 0.85rem; background-color: var(--bg-elevated); font-weight: bold; cursor: default;">+</span>
+          <div class="grid grid-cols-2">
+            <div class="card">
+              <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
+                <strong>Rohan Verma</strong>
+                <span style="color: var(--warning);">★★★★★</span>
               </div>
+              <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">"Outstanding build quality! The sound signature is crisp and the noise isolation makes traveling peaceful."</p>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Purchased 2 days ago</span>
+            </div>
 
-              <div style="font-size: 0.9rem; color: var(--text-secondary);">
-                Subtotal: <strong style="color: var(--primary); font-size: 1.15rem;">₹19,999</strong>
+            <div class="card">
+              <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
+                <strong>Priya Iyer</strong>
+                <span style="color: var(--warning);">★★★★★</span>
               </div>
-            </div>
-
-            <div class="flex gap-2" style="flex-wrap: wrap;">
-              <a href="dashboard.html" class="btn btn-primary btn-lg" style="flex: 2;">
-                ⚡ Complete Instant Order
-              </a>
-              <a href="dashboard.html" class="btn btn-secondary btn-lg" style="flex: 1;">
-                ❤️ In Wishlist
-              </a>
-            </div>
-
-            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-muted); display: flex; justify-content: space-between;">
-              <span>🔒 In-Browser Simulated Product Flow</span>
-              <a href="admin.html" style="font-weight: 600;">Inspect in Admin Console &rarr;</a>
+              <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">"Super comfortable even with glasses on. Fast shipping and the battery truly lasts all week on one charge."</p>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Purchased 1 week ago</span>
             </div>
           </div>
-        </div>
+        </section>
       </div>
 
-      <!-- Customer Reviews Section -->
-      <section style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
-        <div class="flex items-center justify-between" style="margin-bottom: 1.5rem;">
-          <h2>Customer Feedback &amp; Verification</h2>
-          <span class="badge badge-success">100% Verified Purchases</span>
-        </div>
-
-        <div class="grid grid-cols-2">
-          <div class="card">
-            <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
-              <strong>Rohan Verma</strong>
-              <span style="color: var(--warning);">★★★★★</span>
-            </div>
-            <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">"Outstanding build quality! The sound signature is crisp and the noise isolation makes traveling peaceful."</p>
-            <span style="font-size: 0.75rem; color: var(--text-muted);">Purchased 2 days ago</span>
-          </div>
-
-          <div class="card">
-            <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
-              <strong>Priya Iyer</strong>
-              <span style="color: var(--warning);">★★★★★</span>
-            </div>
-            <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">"Super comfortable even with glasses on. Fast shipping and the battery truly lasts all week on one charge."</p>
-            <span style="font-size: 0.75rem; color: var(--text-muted);">Purchased 1 week ago</span>
-          </div>
-        </div>
-      </section>
+      <!-- Not Found Fallback -->
+      <div id="product-not-found" class="card" style="text-align: center; padding: 4rem 1.5rem; display: none;">
+        <div style="font-size: 3.5rem; margin-bottom: 1rem;">📦</div>
+        <h2>Product Not Found</h2>
+        <p style="max-width: 500px; margin: 0 auto 1.5rem;">The product you requested might have been deleted in the Admin Console or the link is invalid.</p>
+        <a href="catalog.html" class="btn btn-primary">Return to Catalog</a>
+      </div>
     </div>
   </main>
 
@@ -171,9 +159,181 @@
   <footer class="site-footer">
     <div class="container">
       <p><strong>Unified Product Experience Ecosystem</strong> &bull; Product Detail View</p>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">Static multi-role presentation built with HTML & CSS.</p>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Dynamic parameterized view backed by shared in-browser state.</p>
     </div>
   </footer>
 
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/ui-components.js"></script>
+  <script>
+    let currentProduct = null;
+    let selectedQuantity = 1;
+
+    function getQueryParam(name) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(name);
+    }
+
+    function renderProductDetails() {
+      let prodId = getQueryParam('id');
+      const content = document.getElementById('product-content');
+      const notFound = document.getElementById('product-not-found');
+
+      // Default to first product if no ID specified
+      if (!prodId) {
+        const allProducts = Store.getProducts();
+        if (allProducts.length > 0) {
+          prodId = allProducts[0].id;
+        }
+      }
+
+      currentProduct = Store.getProductById(prodId);
+
+      if (!currentProduct) {
+        content.style.display = 'none';
+        notFound.style.display = 'block';
+        return;
+      }
+
+      content.style.display = 'block';
+      notFound.style.display = 'none';
+
+      // Title & Breadcrumbs
+      document.title = `${currentProduct.name} | Unified Ecosystem`;
+      document.getElementById('breadcrumb-product-name').textContent = currentProduct.name;
+      document.getElementById('detail-title').textContent = currentProduct.name;
+      document.getElementById('detail-sku').textContent = `SKU: ${currentProduct.id}`;
+      document.getElementById('detail-price').textContent = `₹${Number(currentProduct.price).toLocaleString('en-IN')}`;
+      document.getElementById('detail-description').textContent = currentProduct.description;
+      document.getElementById('detail-rating').textContent = `★ ${currentProduct.rating.toFixed(1)} / 5.0 (124 Customer Reviews)`;
+
+      // Image
+      const img = document.getElementById('detail-image');
+      img.src = currentProduct.image;
+      img.alt = currentProduct.name;
+
+      // Badges
+      document.getElementById('badge-category').textContent = currentProduct.category;
+      
+      const featBadge = document.getElementById('badge-featured');
+      featBadge.style.display = currentProduct.featured ? 'inline-flex' : 'none';
+
+      const stockBadge = document.getElementById('badge-stock');
+      if (currentProduct.stock <= 0) {
+        stockBadge.className = 'badge badge-danger';
+        stockBadge.textContent = 'Out of Stock';
+      } else if (currentProduct.stock <= 5) {
+        stockBadge.className = 'badge badge-warning';
+        stockBadge.textContent = `Low Stock (${currentProduct.stock} left)`;
+      } else {
+        stockBadge.className = 'badge badge-success';
+        stockBadge.textContent = `${currentProduct.stock} in stock`;
+      }
+
+      // Specs Table
+      const specsTable = document.getElementById('specs-table');
+      if (currentProduct.specs && Object.keys(currentProduct.specs).length > 0) {
+        specsTable.innerHTML = Object.entries(currentProduct.specs).map(([key, val]) => `
+          <tr>
+            <td>${key}</td>
+            <td><strong>${val}</strong></td>
+          </tr>
+        `).join('');
+      } else {
+        specsTable.innerHTML = `<tr><td colspan="2">Standard manufacturer specifications apply.</td></tr>`;
+      }
+
+      // Wishlist Button state
+      const isFav = Store.isWishlisted(currentProduct.id);
+      const favBtn = document.getElementById('btn-wishlist-toggle');
+      favBtn.innerHTML = isFav ? '❤️ In Wishlist' : '🤍 Add to Wishlist';
+      favBtn.className = isFav ? 'btn btn-secondary btn-lg' : 'btn btn-outline btn-lg';
+
+      // Quantity & stock cap
+      if (selectedQuantity > currentProduct.stock && currentProduct.stock > 0) {
+        selectedQuantity = currentProduct.stock;
+      }
+      updateQuantityDisplay();
+
+      // Purchase button state
+      const buyBtn = document.getElementById('btn-buy-now');
+      if (currentProduct.stock <= 0) {
+        buyBtn.disabled = true;
+        buyBtn.style.opacity = '0.5';
+        buyBtn.style.cursor = 'not-allowed';
+        buyBtn.textContent = 'Out of Stock';
+      } else {
+        buyBtn.disabled = false;
+        buyBtn.style.opacity = '1';
+        buyBtn.style.cursor = 'pointer';
+        buyBtn.textContent = '⚡ Complete Instant Order';
+      }
+    }
+
+    function updateQuantityDisplay() {
+      document.getElementById('qty-display').textContent = selectedQuantity;
+      if (currentProduct) {
+        const total = currentProduct.price * selectedQuantity;
+        document.getElementById('total-price-calc').textContent = `₹${Number(total).toLocaleString('en-IN')}`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProductDetails();
+
+      // Quantity Stepper
+      document.getElementById('btn-qty-minus').addEventListener('click', () => {
+        if (selectedQuantity > 1) {
+          selectedQuantity--;
+          updateQuantityDisplay();
+        }
+      });
+
+      document.getElementById('btn-qty-plus').addEventListener('click', () => {
+        if (currentProduct && selectedQuantity < currentProduct.stock) {
+          selectedQuantity++;
+          updateQuantityDisplay();
+        } else {
+          showToast('Reached maximum available stock!', 'warning');
+        }
+      });
+
+      // Wishlist Toggle
+      document.getElementById('btn-wishlist-toggle').addEventListener('click', () => {
+        if (!currentProduct) return;
+        const added = Store.toggleWishlist(currentProduct.id);
+        showToast(added ? 'Product saved to Wishlist!' : 'Product removed from Wishlist.', added ? 'success' : 'info');
+        renderProductDetails();
+      });
+
+      // Order Placement
+      document.getElementById('btn-buy-now').addEventListener('click', () => {
+        if (!currentProduct || currentProduct.stock <= 0) return;
+        
+        const total = currentProduct.price * selectedQuantity;
+        const confirmed = confirm(`Confirm simulated order of ${selectedQuantity}x "${currentProduct.name}" for ₹${Number(total).toLocaleString('en-IN')}?`);
+        if (!confirmed) return;
+
+        const order = Store.createOrder([
+          {
+            productId: currentProduct.id,
+            name: currentProduct.name,
+            price: currentProduct.price,
+            quantity: selectedQuantity
+          }
+        ], total);
+
+        showToast(`Order #${order.id} placed! Visit Dashboard to track.`, 'success');
+        selectedQuantity = 1;
+        renderProductDetails();
+      });
+
+      // Reactive listener
+      Store.subscribe(() => {
+        renderProductDetails();
+      });
+    });
+  </script>
 </body>
 </html>

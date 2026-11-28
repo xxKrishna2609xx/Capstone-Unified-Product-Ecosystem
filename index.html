@@ -18,10 +18,12 @@
         <span>Unified Ecosystem</span>
       </a>
 
-      <ul class="nav-links">
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">☰</button>
+
+      <ul class="nav-links" id="nav-links">
         <li><a href="index.html" class="nav-link active">🏠 Portal</a></li>
         <li><a href="catalog.html" class="nav-link">🛍️ Catalog</a></li>
-        <li><a href="dashboard.html" class="nav-link">👤 Dashboard <span class="badge badge-primary" style="margin-left: 4px;">2</span></a></li>
+        <li><a href="dashboard.html" class="nav-link">👤 Dashboard <span id="nav-wishlist-count" class="badge badge-primary" style="display: none; margin-left: 4px;">0</span></a></li>
         <li><a href="admin.html" class="nav-link">⚙️ Admin Console</a></li>
       </ul>
 
@@ -30,6 +32,7 @@
           <span class="role-indicator-dot"></span>
           <span>Role: Portal Gateway</span>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
       </div>
     </div>
   </header>
@@ -39,15 +42,15 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="container">
-        <div class="hero-tag">✨ Unified Product Experience Ecosystem</div>
+        <div class="hero-tag">✨ Advanced Client-Side State Architecture</div>
         <h1 class="hero-title">Unified Product Experience Ecosystem</h1>
         <p class="hero-desc">
-          Unifying customer catalog browsing, a personalized user dashboard, and an internal admin console under a cohesive design system and unified frontend architecture.
+          Unifying customer catalog browsing, a personalized user dashboard, and an internal admin console under a cohesive design system and reactive in-browser data layer.
         </p>
         <div class="flex flex-center gap-2" style="flex-wrap: wrap;">
-          <a href="catalog.html" class="btn btn-primary btn-lg">🛍️ Explore Catalog</a>
-          <a href="dashboard.html" class="btn btn-outline btn-lg">👤 User Dashboard</a>
+          <a href="catalog.html" class="btn btn-primary btn-lg">🛍️ Launch Catalog</a>
           <a href="admin.html" class="btn btn-secondary btn-lg">⚙️ Admin Console</a>
+          <a href="dashboard.html" class="btn btn-outline btn-lg">👤 User Dashboard</a>
         </div>
       </div>
     </section>
@@ -59,28 +62,28 @@
           <div class="metric-card">
             <div class="metric-icon blue">📦</div>
             <div>
-              <div class="metric-value">8</div>
+              <div class="metric-value" id="metric-products">6</div>
               <div class="metric-label">Active Catalog Products</div>
             </div>
           </div>
           <div class="metric-card">
             <div class="metric-icon green">💰</div>
             <div>
-              <div class="metric-value">₹1,18,990</div>
+              <div class="metric-value" id="metric-revenue">₹29,998</div>
               <div class="metric-label">Simulated Gross Sales</div>
             </div>
           </div>
           <div class="metric-card">
             <div class="metric-icon purple">🚚</div>
             <div>
-              <div class="metric-value">6</div>
+              <div class="metric-value" id="metric-orders">2</div>
               <div class="metric-label">Simulated Orders Placed</div>
             </div>
           </div>
           <div class="metric-card">
             <div class="metric-icon amber">❤️</div>
             <div>
-              <div class="metric-value">4</div>
+              <div class="metric-value" id="metric-wishlist">2</div>
               <div class="metric-label">Customer Wishlist Items</div>
             </div>
           </div>
@@ -88,20 +91,20 @@
       </div>
     </section>
 
-    <!-- Architecture Flow Visualizer -->
+    <!-- Architecture & Cross-Module Sync Visualizer -->
     <section class="section" style="background-color: var(--bg-surface); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
       <div class="container">
         <div style="text-align: center; max-width: 700px; margin: 0 auto 2.5rem;">
           <span class="badge badge-primary">Ecosystem Workflow</span>
-          <h2 style="margin-top: 0.5rem;">How The 3 Modules Work Together</h2>
-          <p>Actions performed across modules share a consistent design language and coordinated product experience.</p>
+          <h2 style="margin-top: 0.5rem;">How The 3 Modules Stay In Sync</h2>
+          <p>Actions performed in one module instantly propagate across the others through our event-driven browser data layer.</p>
         </div>
 
         <div class="architecture-container">
           <div class="arch-node">
             <div style="font-size: 2rem; margin-bottom: 0.75rem;">🛍️</div>
             <h3>1. Customer Catalog</h3>
-            <p>Customers search, filter, bookmark wishlist favorites, and inspect device specifications with live inventory status.</p>
+            <p>Customers search, filter, bookmark wishlist favorites, and trigger simulated checkouts with live inventory availability.</p>
             <a href="catalog.html" class="btn btn-sm btn-outline">Visit Catalog &rarr;</a>
           </div>
 
@@ -115,15 +118,15 @@
           <div class="arch-node">
             <div style="font-size: 2rem; margin-bottom: 0.75rem;">⚙️</div>
             <h3>3. Admin Console</h3>
-            <p>Admins perform product inventory management, oversee pricing, and inspect sales metrics.</p>
+            <p>Admins perform product CRUD operations, manage inventory levels, and observe sales metrics without a backend server.</p>
             <a href="admin.html" class="btn btn-sm btn-outline">Visit Admin &rarr;</a>
           </div>
 
           <div class="arch-hub">
-            <span class="badge badge-success" style="margin-bottom: 0.5rem;">Core Design & Data Architecture</span>
-            <h3 style="color: var(--primary);">Unified Design Tokens & Shared Application Layer</h3>
+            <span class="badge badge-success" style="margin-bottom: 0.5rem;">Core State Engine</span>
+            <h3 style="color: var(--primary);">Shared In-Browser Data Layer (LocalStorage & Storage Events)</h3>
             <p style="margin-bottom: 0; max-width: 800px; margin-left: auto; margin-right: auto;">
-              Consistent components (cards, buttons, badges, tables, and navbars) unite customer browsing, user self-service, and back-office management under a single cohesive system.
+              When an Admin updates a price or adds a new product in the Admin Console, custom pub/sub events and native browser storage listeners automatically refresh the Catalog and Dashboard without requiring page reloads.
             </p>
           </div>
         </div>
@@ -141,66 +144,8 @@
           <a href="catalog.html" class="btn btn-outline">View Entire Catalog &rarr;</a>
         </div>
 
-        <div class="grid grid-cols-3">
-          <!-- Featured Product 1 -->
-          <div class="product-card">
-            <div class="product-image-wrap">
-              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=80" alt="Aura Wireless Headphones">
-            </div>
-            <div class="product-card-body">
-              <span class="badge badge-info" style="align-self: flex-start; margin-bottom: 0.5rem;">Audio</span>
-              <h3 class="product-title">Aura Wireless Noise-Cancelling Headphones</h3>
-              <p class="product-desc-snippet">Immersive sound with 40-hour battery life, hybrid active noise cancellation, and ultra-plush memory foam cushions.</p>
-              <div class="product-price-row">
-                <span class="product-price">₹19,999</span>
-                <span class="badge badge-success">18 in stock</span>
-              </div>
-              <div class="product-card-actions">
-                <a href="product-detail.html" class="btn btn-outline btn-sm">Inspect Specs</a>
-                <a href="catalog.html" class="btn btn-primary btn-sm">Buy Now</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Featured Product 2 -->
-          <div class="product-card">
-            <div class="product-image-wrap">
-              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&auto=format&fit=crop&q=80" alt="Chronos Smartwatch">
-            </div>
-            <div class="product-card-body">
-              <span class="badge badge-info" style="align-self: flex-start; margin-bottom: 0.5rem;">Wearables</span>
-              <h3 class="product-title">Chronos Smartwatch Series 6</h3>
-              <p class="product-desc-snippet">All-day health tracking, edge-to-edge AMOLED display, ECG and SpO2 monitoring, and water resistance up to 50 meters.</p>
-              <div class="product-price-row">
-                <span class="product-price">₹24,999</span>
-                <span class="badge badge-success">12 in stock</span>
-              </div>
-              <div class="product-card-actions">
-                <a href="product-detail.html" class="btn btn-outline btn-sm">Inspect Specs</a>
-                <a href="catalog.html" class="btn btn-primary btn-sm">Buy Now</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Featured Product 3 -->
-          <div class="product-card">
-            <div class="product-image-wrap">
-              <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=700&auto=format&fit=crop&q=80" alt="Veloce 4K Monitor">
-            </div>
-            <div class="product-card-body">
-              <span class="badge badge-info" style="align-self: flex-start; margin-bottom: 0.5rem;">Electronics</span>
-              <h3 class="product-title">Veloce 4K Ultra-Wide Monitor 34"</h3>
-              <p class="product-desc-snippet">Curved IPS display with 144Hz refresh rate, HDR400 color fidelity, and USB-C 90W single-cable power delivery.</p>
-              <div class="product-price-row">
-                <span class="product-price">₹49,999</span>
-                <span class="badge badge-warning">Only 8 left</span>
-              </div>
-              <div class="product-card-actions">
-                <a href="product-detail.html" class="btn btn-outline btn-sm">Inspect Specs</a>
-                <a href="catalog.html" class="btn btn-primary btn-sm">Buy Now</a>
-              </div>
-            </div>
-          </div>
+        <div class="grid grid-cols-3" id="featured-grid">
+          <!-- Populated dynamically via JS -->
         </div>
       </div>
     </section>
@@ -210,9 +155,78 @@
   <footer class="site-footer">
     <div class="container">
       <p><strong>Unified Product Experience Ecosystem</strong> &bull; Mini-Project Full-Stack Frontend System</p>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">Simulating real-world multi-role product architecture purely in semantic HTML & CSS.</p>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Simulating real-world multi-role product architecture purely in client-side HTML, CSS & JavaScript.</p>
+      <div style="margin-top: 1rem;">
+        <button class="btn btn-sm btn-outline" onclick="Store.resetToDefaults(); showToast('Ecosystem data restored to seed values!', 'info');">↺ Reset Demo Data</button>
+      </div>
     </div>
   </footer>
 
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/ui-components.js"></script>
+  <script>
+    function renderPortal() {
+      // 1. Update Metrics
+      const metrics = Store.getMetrics();
+      const elProducts = document.getElementById('metric-products');
+      const elRevenue = document.getElementById('metric-revenue');
+      const elOrders = document.getElementById('metric-orders');
+      const elWishlist = document.getElementById('metric-wishlist');
+
+      if (elProducts) elProducts.textContent = metrics.totalProducts;
+      if (elRevenue) elRevenue.textContent = '₹' + Math.round(metrics.totalRevenue).toLocaleString('en-IN');
+      if (elOrders) elOrders.textContent = metrics.totalOrders;
+      if (elWishlist) elWishlist.textContent = metrics.wishlistCount;
+
+      // 2. Render Featured Items
+      const products = Store.getProducts();
+      const featured = products.filter(p => p.featured).slice(0, 3);
+      const featuredGrid = document.getElementById('featured-grid');
+
+      if (featuredGrid) {
+        featuredGrid.innerHTML = featured.map(prod => `
+          <div class="product-card">
+            <button class="product-favorite-btn ${Store.isWishlisted(prod.id) ? 'active' : ''}" 
+                    title="Toggle Wishlist" 
+                    onclick="toggleFav('${prod.id}', this)">
+              ${Store.isWishlisted(prod.id) ? '❤️' : '🤍'}
+            </button>
+            <div class="product-image-wrap">
+              <img src="${prod.image}" alt="${prod.name}" loading="lazy">
+            </div>
+            <div class="product-card-body">
+              <span class="badge badge-info" style="align-self: flex-start; margin-bottom: 0.5rem;">${prod.category}</span>
+              <h3 class="product-title">${prod.name}</h3>
+              <p class="product-desc-snippet">${prod.description}</p>
+              <div class="product-price-row">
+                <span class="product-price">₹${Number(prod.price).toLocaleString('en-IN')}</span>
+                <span class="badge ${prod.stock > 5 ? 'badge-success' : prod.stock > 0 ? 'badge-warning' : 'badge-danger'}">
+                  ${prod.stock > 0 ? prod.stock + ' in stock' : 'Out of Stock'}
+                </span>
+              </div>
+              <div class="product-card-actions">
+                <a href="product-detail.html?id=${prod.id}" class="btn btn-outline btn-sm">Inspect Specs</a>
+                <button class="btn btn-primary btn-sm" onclick="quickBuyProduct('${prod.id}')">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleFav(id, btn) {
+      const added = Store.toggleWishlist(id);
+      btn.classList.toggle('active', added);
+      btn.innerHTML = added ? '❤️' : '🤍';
+      showToast(added ? 'Saved to your Wishlist!' : 'Removed from Wishlist.', added ? 'success' : 'info');
+      renderPortal();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPortal();
+      Store.subscribe(() => renderPortal());
+    });
+  </script>
 </body>
 </html>

@@ -18,10 +18,12 @@
         <span>Unified Ecosystem</span>
       </a>
 
-      <ul class="nav-links">
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">☰</button>
+
+      <ul class="nav-links" id="nav-links">
         <li><a href="index.html" class="nav-link">🏠 Portal</a></li>
         <li><a href="catalog.html" class="nav-link active">🛍️ Catalog</a></li>
-        <li><a href="dashboard.html" class="nav-link">👤 Dashboard <span class="badge badge-primary" style="margin-left: 4px;">2</span></a></li>
+        <li><a href="dashboard.html" class="nav-link">👤 Dashboard <span id="nav-wishlist-count" class="badge badge-primary" style="display: none; margin-left: 4px;">0</span></a></li>
         <li><a href="admin.html" class="nav-link">⚙️ Admin Console</a></li>
       </ul>
 
@@ -30,6 +32,7 @@
           <span class="role-indicator-dot"></span>
           <span>Role: Shopper / Consumer</span>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
       </div>
     </div>
   </header>
@@ -41,7 +44,7 @@
       <div style="margin-bottom: 2rem;">
         <span class="badge badge-primary">Catalog Module</span>
         <h1 style="margin-top: 0.35rem;">Product Catalog</h1>
-        <p>Explore high-performance hardware, wearables, and computing peripherals.</p>
+        <p>Explore high-performance hardware, wearables, and computing peripherals with live inventory status.</p>
       </div>
 
       <!-- Catalog Main Layout (Sidebar + Grid) -->
@@ -50,33 +53,33 @@
         <aside class="filter-sidebar">
           <div class="flex items-center justify-between" style="margin-bottom: 1.25rem;">
             <h3 style="font-size: 1.1rem; margin-bottom: 0;">Filters</h3>
-            <span class="badge badge-primary">6 Products</span>
+            <button id="btn-reset-filters" class="btn btn-sm btn-outline" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Reset</button>
           </div>
 
           <!-- Search Filter -->
           <div class="filter-group">
             <label class="filter-title" for="search-input">Search Keywords</label>
-            <input type="text" id="search-input" class="form-control" placeholder="Search by name or category...">
+            <input type="text" id="search-input" class="form-control" placeholder="Search by name, category, or spec...">
           </div>
 
           <!-- Category Filter -->
           <div class="filter-group">
             <div class="filter-title">Category</div>
-            <div class="flex flex-col gap-1">
+            <div class="flex flex-col gap-1" id="category-filter-list">
               <label class="flex items-center gap-1" style="font-size: 0.9rem; cursor: pointer;">
-                <input type="radio" name="category" checked> All Categories
+                <input type="radio" name="category" value="ALL" checked> All Categories
               </label>
               <label class="flex items-center gap-1" style="font-size: 0.9rem; cursor: pointer;">
-                <input type="radio" name="category"> Audio (2)
+                <input type="radio" name="category" value="Audio"> Audio
               </label>
               <label class="flex items-center gap-1" style="font-size: 0.9rem; cursor: pointer;">
-                <input type="radio" name="category"> Wearables (1)
+                <input type="radio" name="category" value="Wearables"> Wearables
               </label>
               <label class="flex items-center gap-1" style="font-size: 0.9rem; cursor: pointer;">
-                <input type="radio" name="category"> Electronics (2)
+                <input type="radio" name="category" value="Electronics"> Electronics
               </label>
               <label class="flex items-center gap-1" style="font-size: 0.9rem; cursor: pointer;">
-                <input type="radio" name="category"> Accessories (1)
+                <input type="radio" name="category" value="Accessories"> Accessories
               </label>
             </div>
           </div>
@@ -85,16 +88,16 @@
           <div class="filter-group">
             <div class="flex items-center justify-between">
               <span class="filter-title">Max Price</span>
-              <span style="font-weight: 700; color: var(--primary); font-size: 0.95rem;">₹1,00,000</span>
+              <span id="price-display" style="font-weight: 700; color: var(--primary); font-size: 0.95rem;">₹1,00,000</span>
             </div>
-            <input type="range" min="1000" max="100000" step="1000" value="100000" style="width: 100%; cursor: pointer;">
+            <input type="range" id="price-range" min="1000" max="100000" step="1000" value="100000" style="width: 100%; cursor: pointer;">
           </div>
 
           <!-- Stock Availability -->
           <div class="filter-group">
             <div class="filter-title">Availability</div>
             <label class="flex items-center gap-1" style="font-size: 0.9rem; cursor: pointer;">
-              <input type="checkbox" checked> In Stock Only
+              <input type="checkbox" id="filter-in-stock"> In Stock Only
             </label>
           </div>
         </aside>
@@ -104,164 +107,31 @@
           <!-- Controls Bar -->
           <div class="card flex items-center justify-between" style="padding: 0.85rem 1.25rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
             <div>
-              <span style="font-weight: 600; color: var(--text-primary);">Showing 6 curated items</span>
+              <span id="results-count" style="font-weight: 600; color: var(--text-primary);">Showing 0 items</span>
             </div>
             <div class="flex items-center gap-1">
               <label for="sort-select" style="font-size: 0.875rem; color: var(--text-secondary); font-weight: 500;">Sort By:</label>
               <select id="sort-select" class="form-select" style="width: auto; padding: 0.4rem 0.85rem; font-size: 0.875rem;">
-                <option>Featured First</option>
-                <option>Price: Low to High</option>
-                <option>Price: High to Low</option>
-                <option>Highest Rated</option>
+                <option value="featured">Featured First</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="stock">Highest Stock</option>
               </select>
             </div>
           </div>
 
-          <!-- Static Product Card Grid -->
-          <div class="grid grid-cols-3">
-            <!-- Product 1 -->
-            <div class="product-card">
-              <div class="product-favorite-btn active" title="In Wishlist">❤️</div>
-              <div class="product-image-wrap">
-                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=80" alt="Aura Wireless Headphones">
-              </div>
-              <div class="product-card-body">
-                <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
-                  <span class="badge badge-info">Audio</span>
-                  <span style="font-size: 0.8rem; color: var(--warning); font-weight: 600;">★ 4.8</span>
-                </div>
-                <h3 class="product-title">Aura Wireless Noise-Cancelling Headphones</h3>
-                <p class="product-desc-snippet">Immersive sound with 40-hour battery life and hybrid active noise cancellation.</p>
-                <div class="product-price-row">
-                  <span class="product-price">₹19,999</span>
-                  <span class="badge badge-success">18 in stock</span>
-                </div>
-                <div class="product-card-actions">
-                  <a href="product-detail.html" class="btn btn-outline btn-sm">Inspect Specs</a>
-                  <a href="dashboard.html" class="btn btn-primary btn-sm">Buy Now</a>
-                </div>
-              </div>
-            </div>
+          <!-- Dynamic Product Card Grid -->
+          <div class="grid grid-cols-3" id="products-grid">
+            <!-- Rendered by JS -->
+          </div>
 
-            <!-- Product 2 -->
-            <div class="product-card">
-              <div class="product-favorite-btn active" title="In Wishlist">❤️</div>
-              <div class="product-image-wrap">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&auto=format&fit=crop&q=80" alt="Chronos Smartwatch">
-              </div>
-              <div class="product-card-body">
-                <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
-                  <span class="badge badge-info">Wearables</span>
-                  <span style="font-size: 0.8rem; color: var(--warning); font-weight: 600;">★ 4.9</span>
-                </div>
-                <h3 class="product-title">Chronos Smartwatch Series 6</h3>
-                <p class="product-desc-snippet">All-day health tracking, edge-to-edge AMOLED display, ECG and SpO2 monitoring.</p>
-                <div class="product-price-row">
-                  <span class="product-price">₹24,999</span>
-                  <span class="badge badge-success">12 in stock</span>
-                </div>
-                <div class="product-card-actions">
-                  <a href="product-detail.html" class="btn btn-outline btn-sm">Inspect Specs</a>
-                  <a href="dashboard.html" class="btn btn-primary btn-sm">Buy Now</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 3 -->
-            <div class="product-card">
-              <div class="product-favorite-btn" title="Add to Wishlist">🤍</div>
-              <div class="product-image-wrap">
-                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=700&auto=format&fit=crop&q=80" alt="Apex Mechanical Keyboard">
-              </div>
-              <div class="product-card-body">
-                <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
-                  <span class="badge badge-info">Electronics</span>
-                  <span style="font-size: 0.8rem; color: var(--warning); font-weight: 600;">★ 4.7</span>
-                </div>
-                <h3 class="product-title">Apex Mechanical Gaming Keyboard</h3>
-                <p class="product-desc-snippet">Hot-swappable tactile switches, per-key RGB backlighting, and aircraft-grade aluminum.</p>
-                <div class="product-price-row">
-                  <span class="product-price">₹9,999</span>
-                  <span class="badge badge-success">24 in stock</span>
-                </div>
-                <div class="product-card-actions">
-                  <a href="product-detail.html" class="btn btn-outline btn-sm">Inspect Specs</a>
-                  <a href="dashboard.html" class="btn btn-primary btn-sm">Buy Now</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 4 -->
-            <div class="product-card">
-              <div class="product-favorite-btn" title="Add to Wishlist">🤍</div>
-              <div class="product-image-wrap">
-                <img src="https://images.unsplash.com/photo-1534073828943-f801091bb18c?w=700&auto=format&fit=crop&q=80" alt="Lumina Desk Lamp">
-              </div>
-              <div class="product-card-body">
-                <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
-                  <span class="badge badge-info">Accessories</span>
-                  <span style="font-size: 0.8rem; color: var(--warning); font-weight: 600;">★ 4.6</span>
-                </div>
-                <h3 class="product-title">Lumina Ergonomic Smart Desk Lamp</h3>
-                <p class="product-desc-snippet">Glare-free task lighting with touch dimming, color warmth adjustment, and Qi wireless charging.</p>
-                <div class="product-price-row">
-                  <span class="product-price">₹5,999</span>
-                  <span class="badge badge-warning">Only 5 left</span>
-                </div>
-                <div class="product-card-actions">
-                  <a href="product-detail.html" class="btn btn-outline btn-sm">Inspect Specs</a>
-                  <a href="dashboard.html" class="btn btn-primary btn-sm">Buy Now</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 5 -->
-            <div class="product-card">
-              <div class="product-favorite-btn" title="Add to Wishlist">🤍</div>
-              <div class="product-image-wrap">
-                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=700&auto=format&fit=crop&q=80" alt="Veloce 4K Monitor">
-              </div>
-              <div class="product-card-body">
-                <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
-                  <span class="badge badge-info">Electronics</span>
-                  <span style="font-size: 0.8rem; color: var(--warning); font-weight: 600;">★ 4.9</span>
-                </div>
-                <h3 class="product-title">Veloce 4K Ultra-Wide Monitor 34"</h3>
-                <p class="product-desc-snippet">Curved IPS display with 144Hz refresh rate, HDR400 color fidelity, and USB-C 90W delivery.</p>
-                <div class="product-price-row">
-                  <span class="product-price">₹49,999</span>
-                  <span class="badge badge-warning">Only 8 left</span>
-                </div>
-                <div class="product-card-actions">
-                  <a href="product-detail.html" class="btn btn-outline btn-sm">Inspect Specs</a>
-                  <a href="dashboard.html" class="btn btn-primary btn-sm">Buy Now</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 6 -->
-            <div class="product-card">
-              <div class="product-favorite-btn" title="Add to Wishlist">🤍</div>
-              <div class="product-image-wrap">
-                <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=700&auto=format&fit=crop&q=80" alt="Pulse Pro Earbuds">
-              </div>
-              <div class="product-card-body">
-                <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
-                  <span class="badge badge-info">Audio</span>
-                  <span style="font-size: 0.8rem; color: var(--warning); font-weight: 600;">★ 4.4</span>
-                </div>
-                <h3 class="product-title">Pulse Pro Wireless Earbuds</h3>
-                <p class="product-desc-snippet">Compact IPX7 waterproof wireless earbuds featuring deep bass response and spatial audio.</p>
-                <div class="product-price-row">
-                  <span class="product-price">₹8,999</span>
-                  <span class="badge badge-danger">Low: 2 left</span>
-                </div>
-                <div class="product-card-actions">
-                  <a href="product-detail.html" class="btn btn-outline btn-sm">Inspect Specs</a>
-                  <a href="dashboard.html" class="btn btn-primary btn-sm">Buy Now</a>
-                </div>
-              </div>
-            </div>
+          <!-- Empty State -->
+          <div id="empty-state" class="card" style="text-align: center; padding: 3rem 1.5rem; display: none;">
+            <div style="font-size: 3rem; margin-bottom: 0.75rem;">🔍</div>
+            <h3>No Products Found</h3>
+            <p>Try relaxing your search terms or resetting the price and category filters.</p>
+            <button class="btn btn-primary" onclick="resetFilters()">Reset All Filters</button>
           </div>
         </section>
       </div>
@@ -272,9 +142,186 @@
   <footer class="site-footer">
     <div class="container">
       <p><strong>Unified Product Experience Ecosystem</strong> &bull; Catalog Module</p>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">Designed purely with semantic HTML5 and responsive CSS Grid & Flexbox.</p>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Client-side filtered and synchronized with Admin Console in real time.</p>
     </div>
   </footer>
 
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/ui-components.js"></script>
+  <script>
+    const filterState = {
+      keyword: '',
+      category: 'ALL',
+      maxPrice: 100000,
+      inStockOnly: false,
+      sortBy: 'featured'
+    };
+
+    function renderCatalog() {
+      const allProducts = Store.getProducts();
+
+      // Filter products
+      let filtered = allProducts.filter(p => {
+        if (filterState.keyword) {
+          const kw = filterState.keyword.toLowerCase();
+          const matchName = p.name.toLowerCase().includes(kw);
+          const matchDesc = p.description.toLowerCase().includes(kw);
+          const matchCat = p.category.toLowerCase().includes(kw);
+          if (!matchName && !matchDesc && !matchCat) return false;
+        }
+
+        if (filterState.category !== 'ALL' && p.category !== filterState.category) {
+          return false;
+        }
+
+        if (p.price > filterState.maxPrice) {
+          return false;
+        }
+
+        if (filterState.inStockOnly && p.stock <= 0) {
+          return false;
+        }
+
+        return true;
+      });
+
+      // Sort products
+      filtered.sort((a, b) => {
+        if (filterState.sortBy === 'price-asc') return a.price - b.price;
+        if (filterState.sortBy === 'price-desc') return b.price - a.price;
+        if (filterState.sortBy === 'rating') return b.rating - a.rating;
+        if (filterState.sortBy === 'stock') return b.stock - a.stock;
+        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+      });
+
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-state');
+      const resultsCount = document.getElementById('results-count');
+
+      resultsCount.textContent = `Showing ${filtered.length} of ${allProducts.length} items`;
+
+      if (filtered.length === 0) {
+        grid.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      grid.style.display = 'grid';
+      emptyState.style.display = 'none';
+
+      grid.innerHTML = filtered.map(prod => {
+        const isFav = Store.isWishlisted(prod.id);
+        const stockBadge = prod.stock <= 0
+          ? '<span class="badge badge-danger">Out of Stock</span>'
+          : prod.stock <= 5
+            ? `<span class="badge badge-warning">Only ${prod.stock} left</span>`
+            : `<span class="badge badge-success">${prod.stock} in stock</span>`;
+
+        return `
+          <div class="product-card">
+            <button class="product-favorite-btn ${isFav ? 'active' : ''}" 
+                    title="${isFav ? 'Remove from Wishlist' : 'Add to Wishlist'}"
+                    onclick="toggleWishlist('${prod.id}', this)">
+              ${isFav ? '❤️' : '🤍'}
+            </button>
+            <div class="product-image-wrap">
+              <img src="${prod.image}" alt="${prod.name}" loading="lazy">
+            </div>
+            <div class="product-card-body">
+              <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
+                <span class="badge badge-info">${prod.category}</span>
+                <span style="font-size: 0.8rem; color: var(--warning); font-weight: 600;">★ ${prod.rating.toFixed(1)}</span>
+              </div>
+              <h3 class="product-title" title="${prod.name}">${prod.name}</h3>
+              <p class="product-desc-snippet">${prod.description}</p>
+              
+              <div class="product-price-row">
+                <span class="product-price">₹${Number(prod.price).toLocaleString('en-IN')}</span>
+                ${stockBadge}
+              </div>
+
+              <div class="product-card-actions">
+                <a href="product-detail.html?id=${prod.id}" class="btn btn-outline btn-sm">Inspect Specs</a>
+                <button class="btn btn-primary btn-sm" 
+                        ${prod.stock <= 0 ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''} 
+                        onclick="quickBuyProduct('${prod.id}')">
+                  ${prod.stock <= 0 ? 'Sold Out' : 'Quick Buy'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleWishlist(id, btn) {
+      const added = Store.toggleWishlist(id);
+      btn.classList.toggle('active', added);
+      btn.innerHTML = added ? '❤️' : '🤍';
+      showToast(added ? 'Added to your Wishlist!' : 'Removed from Wishlist.', added ? 'success' : 'info');
+    }
+
+    function resetFilters() {
+      filterState.keyword = '';
+      filterState.category = 'ALL';
+      filterState.maxPrice = 100000;
+      filterState.inStockOnly = false;
+      filterState.sortBy = 'featured';
+
+      document.getElementById('search-input').value = '';
+      document.querySelector('input[name="category"][value="ALL"]').checked = true;
+      document.getElementById('price-range').value = 100000;
+      document.getElementById('price-display').textContent = '₹1,00,000';
+      document.getElementById('filter-in-stock').checked = false;
+      document.getElementById('sort-select').value = 'featured';
+
+      renderCatalog();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Search
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        filterState.keyword = e.target.value;
+        renderCatalog();
+      });
+
+      // Category
+      document.querySelectorAll('input[name="category"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          filterState.category = e.target.value;
+          renderCatalog();
+        });
+      });
+
+      // Price slider
+      const priceRange = document.getElementById('price-range');
+      const priceDisplay = document.getElementById('price-display');
+      priceRange.addEventListener('input', (e) => {
+        filterState.maxPrice = parseFloat(e.target.value);
+        priceDisplay.textContent = '₹' + Number(e.target.value).toLocaleString('en-IN');
+        renderCatalog();
+      });
+
+      // In stock
+      document.getElementById('filter-in-stock').addEventListener('change', (e) => {
+        filterState.inStockOnly = e.target.checked;
+        renderCatalog();
+      });
+
+      // Sort
+      document.getElementById('sort-select').addEventListener('change', (e) => {
+        filterState.sortBy = e.target.value;
+        renderCatalog();
+      });
+
+      // Reset
+      document.getElementById('btn-reset-filters').addEventListener('click', resetFilters);
+
+      // Initial Render & State Sync
+      renderCatalog();
+      Store.subscribe(() => renderCatalog());
+    });
+  </script>
 </body>
 </html>
